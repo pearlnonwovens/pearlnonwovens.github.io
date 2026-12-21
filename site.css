@@ -225,6 +225,14 @@ nav.main a[aria-current="page"],.nav-btn.on{color:var(--accent);box-shadow:inset
 .reg{display:grid;gap:14px;margin:0}.reg div{display:grid;gap:4px}
 .reg dt{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .reg dd{margin:0;font:500 18px/1.25 var(--mono);letter-spacing:.02em;word-break:break-all}
+.chair-fig{margin:0;max-width:440px;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.chair-fig img{display:block;width:100%;height:auto}
+.chair-fig figcaption{padding:18px 22px 20px;border-top:1px solid var(--line)}
+.chair-fig strong{display:block;font:700 20px/1.2 var(--display)}
+.chair-fig span{display:block;margin-top:6px;font:500 13px/1.4 var(--mono);letter-spacing:.04em;color:var(--soft)}
+.chair-msg p{color:var(--soft);margin:0 0 14px;max-width:60ch}
+.chair-msg .sign{margin-top:22px;padding-left:16px;border-left:3px solid var(--gold);color:var(--ink);font-weight:600;line-height:1.5}
+.chair-msg .sign small{display:block;font:500 13px/1.5 var(--mono);letter-spacing:.04em;color:var(--soft);font-weight:500}
 .enq .wrap2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .form .full{grid-column:1/-1}
