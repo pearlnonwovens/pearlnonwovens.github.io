@@ -67,7 +67,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><a href="products.html">Products</a><span aria-hidden="true">/</span><span>Non woven bags</span></nav>
   <h1 id="h-bags">Non woven bags, <em>three styles.</em></h1>
   <p class="lede">Light, strong carry bags made from our own fabric. Scroll the list or press a button and the bag on the right changes. Drag it to turn it.</p>
-  <div class="actions"><a class="btn" href="contact.html?p=D-cut%20bag#enqForm">Request a quote</a></div>
+  <div class="actions"><a class="btn" href="contact.html?p=D-cut%20bag#enqForm">Request a quote</a><a class="btn ghost" href="#bag-calc">Bag weight calculator</a></div>
 </div></div></div>
 
 <div class="sec"><div class="wrap"><div class="bags-grid">
@@ -115,11 +115,36 @@
     <li><span><b>Want it to stand up and look good?</b> Box tote, with its flat base and sewn handles.</span></li>
   </ul>
 </div></div>
+
+<div class="sec" id="bag-calc"><div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Bag weight calculator</p><h2>How many bags from a kilogram?</h2></div><p class="sub">Enter the size and the fabric weight. You get the fabric in one bag and how many bags come from 1 kg of fabric.</p></div>
+  <div class="bcalc">
+    <div class="panel">
+      <div class="bfields">
+        <label class="fld full">Bag type<select id="bgType"><option value="d">D-cut bag</option><option value="w">W-cut bag</option><option value="t">Box tote bag</option></select></label>
+        <label class="fld">Width (inches)<input id="bgW" type="number" min="1" step="any" value="12" inputmode="decimal"></label>
+        <label class="fld">Height (inches)<input id="bgH" type="number" min="1" step="any" value="16" inputmode="decimal"></label>
+        <label class="fld">Gusset (inches)<input id="bgG" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+        <label class="fld">Fabric GSM<input id="bgGsm" type="number" min="60" step="any" value="60" inputmode="decimal"></label>
+        <div class="fld full">Colour<div class="bsws" id="bgSw" role="group" aria-label="Bag colour"></div></div>
+      </div>
+      <p class="bnote">Gusset is the width of the side fold or the base. Use 0 for a flat bag.</p>
+    </div>
+    <div class="panel">
+      <svg id="bgSvg" viewBox="0 0 300 260" role="img" aria-label="Preview of your bag"></svg>
+      <div class="result" aria-live="polite"><div><span>Fabric in one bag</span><br><b id="bgGram">–</b></div><div><span>Bags from 1 kg</span><br><b id="bgPer">–</b></div></div>
+      <p class="bwarn" id="bgWarn" hidden></p>
+      <p class="bnote">An estimate from two faces of fabric: height by width plus gusset, times GSM. Handles, hems and cutting waste are not included.</p>
+      <p style="margin:16px 0 0"><a class="btn" id="bgQuote" href="contact.html?p=D-cut%20bag#enqForm">Quote this bag</a></p>
+    </div>
+  </div>
+</div></div>
 <div class="sec alt"><div class="wrap">
 <div class="sec-head"><div><p class="kicker">Questions</p><h2>Common questions.</h2></div></div>
 <div class="faq">
 <details><summary>What is the difference between a D-cut and a W-cut bag?</summary><p>A D-cut bag is a flat bag with a D-shaped hole punched in the top for the handle. A W-cut bag has folded sides and a W-shaped cut at the top that forms the handles, so it opens out and holds more.</p></details>
 <details><summary>What sizes do D-cut bags come in?</summary><p>We make 10 standard D-cut sizes, from 7 × 9 inch to 16 × 20 inch (width × height). Need a different size? Ask us.</p></details>
+<details><summary>How many bags do I get from a kilogram of fabric?</summary><p>Use the bag weight calculator on this page. It multiplies two faces of fabric (height by width plus gusset) by the GSM. For example, a flat 12 × 16 inch bag at 60 GSM uses about 14.9 g of fabric, so about 67 bags come from 1 kg. Handles, hems and cutting waste are not included.</p></details>
 <details><summary>What is a box tote bag?</summary><p>A bag with a flat base and sewn handles, so it stands up by itself. It is made by hand or by machine, in white and coloured.</p></details>
 <details><summary>Are you the manufacturer of these bags?</summary><p>Yes. We make the fabric and the bags at our own factory in Kashipur, Uttarakhand, so you can buy the roll, the sheet or the finished bag from one supplier.</p></details>
 </div></div></div>

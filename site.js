@@ -514,6 +514,48 @@ function initCalc(){
   $$('#cGsm,#cW,#cWu,#cL').forEach(function(el){el.addEventListener('input',upd);el.addEventListener('change',upd)});upd();
 }
 
+
+/* ---------- Bags page: bag weight calculator ---------- */
+function initBagCalc(){
+  if(!$('#bgW'))return;
+  var NAMES={d:'D-cut bag',w:'W-cut bag',t:'Box or tote bag'},ci=4,sw=$('#bgSw'),inIds=['bgType','bgW','bgH','bgG','bgGsm'];
+  sw.innerHTML='';
+  COLORS.forEach(function(c,i){
+    var b=document.createElement('button');b.type='button';b.className='bsw';b.style.setProperty('--c',c[1]);
+    b.setAttribute('aria-label',c[0]);b.title=c[0];b.setAttribute('aria-pressed',String(i===ci));
+    b.addEventListener('click',function(){ci=i;$$('.bsw',sw).forEach(function(x,j){x.setAttribute('aria-pressed',String(j===i))});upd()});
+    sw.appendChild(b);
+  });
+  function draw(t,W,H,G){
+    var s=Math.min(190/Math.max(W+G,1),180/Math.max(H,1)),w=Math.max(W,1)*s,h=Math.max(H,1)*s,d=Math.max(G,0)*s*.6;
+    var x=150-(w+d)/2,y=250-h,f=COLORS[ci][1],st='style="stroke:currentColor;stroke-width:2;stroke-linejoin:round"',o='';
+    if(d)o+='<path d="M'+(x+w)+' '+y+'l'+d+' '+(-d/2)+'v'+h+'l'+(-d)+' '+(d/2)+'z" fill="'+f+'" '+st+'/><path d="M'+(x+w)+' '+y+'l'+d+' '+(-d/2)+'v'+h+'l'+(-d)+' '+(d/2)+'z" fill="#000" opacity=".18"/>';
+    if(t==='w'){
+      o+='<path d="M'+x+' '+(y-28)+'h'+(w*.22)+'v28q'+(w*.28)+' 30 '+(w*.56)+' 0v-28h'+(w*.22)+'v'+(h+28)+'h'+(-w)+'z" fill="'+f+'" '+st+'/>';
+    }else{
+      o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+st+'/>';
+      if(t==='d')o+='<rect x="'+(150-d/2-w*.18)+'" y="'+(y+14)+'" width="'+(w*.36)+'" height="16" rx="8" style="fill:var(--panel);stroke:currentColor;stroke-width:2"/>';
+      else o+='<path d="M'+(x+w*.28)+' '+y+'c0 -56 '+(w*.44)+' -56 '+(w*.44)+' 0" fill="none" style="stroke:currentColor;stroke-width:5"/>';
+    }
+    $('#bgSvg').innerHTML=o;
+  }
+  function upd(){
+    var t=$('#bgType').value,W=parseFloat($('#bgW').value)||0,H=parseFloat($('#bgH').value)||0,G=parseFloat($('#bgG').value)||0,gsm=parseFloat($('#bgGsm').value)||0;
+    var ok=W>0&&H>0&&G>=0&&gsm>=60,g=ok?2*(H*0.0254)*((W+G)*0.0254)*gsm:0,warn=$('#bgWarn'),q=$('#bgQuote');
+    $('#bgGram').textContent=ok?fmt(g,1)+' g':'–';
+    $('#bgPer').textContent=ok?fmt(Math.floor(1000/g),0):'–';
+    warn.hidden=ok;
+    warn.textContent=gsm<60?'Enter 60 GSM or more. Non woven carry bags lighter than 60 GSM are not permitted.':'Enter a width and a height above zero.';
+    draw(t,W,H,G);
+    if(q){
+      var spec=ok?(W+'×'+H+(G?'×'+G:'')+' in, '+gsm+' GSM'):'';
+      q.href='contact.html?p='+encodeURIComponent(NAMES[t])+(spec?'&spec='+encodeURIComponent(spec):'')+'#enqForm';
+    }
+  }
+  inIds.forEach(function(id){var el=$('#'+id);el.addEventListener('input',upd);el.addEventListener('change',upd)});
+  upd();
+}
+
 /* ---------- Industrial page: width finder ---------- */
 function initWidth(){
   var inp=$('#wIn'),unit=$('#wUnit'),rng=$('#wRange'),bar=$('#wBar'),ver=$('#wVerdict'),mm=38*25.4,LMIN=Math.log(MINMM),LMAX=Math.log(MAXMM);
@@ -665,7 +707,7 @@ var INIT={
   },
   hygiene:initWater,packaging:initLam,industrial:initWidth,capabilities:initLine,
   bags:function(){
-    buildSizes();wireItems();
+    buildSizes();wireItems();initBagCalc();
     if(hasGL){try{STG.bags=initRange($('#bagsCanvas'),['dcut','wcut','tote']);STG.bags.size(D_SIZES[dIdx][0],D_SIZES[dIdx][1]);applyColor();startLoop()}catch(e){STG.bags=null;noGL('#bagsFallback')}}
     else noGL('#bagsFallback');
     bagActivate(bagCur);
