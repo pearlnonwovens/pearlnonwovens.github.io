@@ -724,5 +724,5 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 
-
-
+/* Pearl chat assistant: loads chatbot.js on every page that loads this file. */
+(function(){try{if(document.getElementById('pearl-chat'))return;var s=document.createElement('script');s.src='chatbot.js';s.defer=true;s.setAttribute('data-site','international');document.head.appendChild(s)}catch(e){}})();
